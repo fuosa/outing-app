@@ -8,6 +8,7 @@ export default function Home() {
   const [name, setName] = useState("")
   const [category, setCategory] = useState("パン屋")
   const [editingId, setEditingId] = useState<number | null>(null)
+  const [sortOrder, setSortOrder] = useState("newest")
   const [location, setLocation] = useState("")
   const [spots, setSpots] = useState<any[]>([])
 
@@ -34,6 +35,9 @@ export default function Home() {
     "BBQ": "🔥",
     "グルメ": "🍽️",
     "離島": "🏝️",
+    "宿・ホテル": "🏨",
+    "海・ビーチ": "🏖️",
+    "カフェ": "☕️",
     "その他": "📍",
   }
   const categoryColors: { [key: string]: string } = {
@@ -42,6 +46,9 @@ export default function Home() {
     "BBQ": "bg-red-100 text-red-600",
     "グルメ": "bg-yellow-100 text-yellow-600",
     "離島": "bg-teal-100 text-teal-600",
+    "宿・ホテル": "bg-purple-100 text-purple-600",
+    "海・ビーチ": "bg-cyan-100 text-cyan-600",
+    "カフェ": "bg-amber-100 text-amber-700",
     "その他": "bg-gray-100 text-gray-600",
   }
   const handleAddSpot = async () => {
@@ -121,7 +128,12 @@ export default function Home() {
     setEditingId(null)
     fetchSpots()
   }
-
+  const sortedSpots = [...spots].sort((a, b) => {
+    if (sortOrder === "rating") {
+      return (b.rating || 0) - (a.rating || 0)
+    }
+    return new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+  })
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="bg-white shadow-sm">
@@ -133,17 +145,27 @@ export default function Home() {
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-8">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-lg font-semibold text-gray-700">
-            記録したスポット
-          </h2>
-          <button
-            onClick={() => setIsFormOpen(true)}
-            className="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium"
-          >
-            ＋ 追加
-          </button>
-        </div>
+    <div className="flex justify-between items-center mb-6">
+      <h2 className="text-lg font-semibold text-gray-700">
+        記録したスポット
+      </h2>
+      <div className="flex gap-2 items-center">
+        <select
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
+          className="border border-gray-200 rounded-lg px-2 py-1 text-sm"
+        >
+          <option value="newest">新しい順</option>
+          <option value="rating">評価が高い順</option>
+        </select>
+        <button
+          onClick={() => setIsFormOpen(true)}
+          className="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium"
+        >
+          ＋ 追加
+        </button>
+      </div>
+    </div>
 
         {isFormOpen && (
           <div className="rounded-2xl p-4 shadow-sm mb-4 border-2 bg-white border-blue-200">
@@ -177,6 +199,9 @@ export default function Home() {
               <option value="BBQ">🔥 BBQ</option>
               <option value="グルメ">🍽️ グルメ</option>
               <option value="離島">🏝️ 離島</option>
+              <option value="宿・ホテル">🏨 宿・ホテル</option>
+              <option value="海・ビーチ">🏖️ 海・ビーチ</option>
+              <option value="カフェ">☕️ カフェ</option>
               <option value="その他">📍 その他</option>
             </select>
             <div className="flex gap-2 mt-3">
@@ -201,7 +226,7 @@ export default function Home() {
         )}
 
         <div className="space-y-4">
-          {spots.map((spot) => (
+          {sortedSpots.map((spot) => (
             <div key={spot.id}>
               {editingId === spot.id ? (
                 <div className="rounded-2xl p-4 shadow-sm border-2 bg-amber-50 border-amber-300">
@@ -295,6 +320,9 @@ export default function Home() {
                   </div>
                   <p className="text-sm text-gray-600 mt-3">
                     {spot.memo}
+                  </p>
+                  <p className="text-xs text-gray-400 mt-2">
+                    {new Date(spot.created_at).toLocaleDateString("ja-JP")}
                   </p>
                   <div className="flex gap-1 mt-2">
                     {[1, 2, 3, 4, 5].map((star) => (
