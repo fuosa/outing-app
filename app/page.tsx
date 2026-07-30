@@ -153,7 +153,7 @@ export default function Home() {
         <select
           value={sortOrder}
           onChange={(e) => setSortOrder(e.target.value)}
-          className="border border-gray-200 rounded-lg px-2 py-1 text-sm"
+          className="border border-gray-200 rounded-lg px-2 py-1 text-sm text-gray-900"
         >
           <option value="newest">新しい順</option>
           <option value="rating">評価が高い順</option>
