@@ -7,6 +7,7 @@ export default function Home() {
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [name, setName] = useState("")
   const [category, setCategory] = useState("パン屋")
+  const [visitedAt, setVisitedAt] = useState("")
   const [editingId, setEditingId] = useState<number | null>(null)
   const [sortOrder, setSortOrder] = useState("newest")
   const [location, setLocation] = useState("")
@@ -61,6 +62,7 @@ export default function Home() {
       location: location,
       memo: "",
       rating: 0,
+      visited_at: visitedAt || null,
     })
 
     if (error) {
@@ -70,6 +72,7 @@ export default function Home() {
 
     setName("")
     setLocation("")
+    setVisitedAt("")
     setIsFormOpen(false)
     fetchSpots()
   }
@@ -104,6 +107,7 @@ export default function Home() {
     setName(spot.name)
     setLocation(spot.location)
     setCategory(spot.category)
+    setVisitedAt(spot.visited_at || "")
   }
   const handleUpdateSpot = async () => {
   if (name === "") return
@@ -115,6 +119,7 @@ export default function Home() {
       category: category,
       emoji: categoryEmojis[category],
       location: location,
+      visited_at: visitedAt || null,
     })
     .eq("id", editingId)
 
@@ -125,6 +130,7 @@ export default function Home() {
 
     setName("")
     setLocation("")
+    setVisitedAt("")
     setEditingId(null)
     fetchSpots()
   }
@@ -203,6 +209,12 @@ export default function Home() {
               <option value="カフェ">☕️ カフェ</option>
               <option value="その他">📍 その他</option>
             </select>
+            <input
+              type="date"
+              value={visitedAt}
+              onChange={(e) => setVisitedAt(e.target.value)}
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2 text-gray-900"
+            />
             <div className="flex gap-2 mt-3">
               <button
                 onClick={handleAddSpot}
@@ -215,6 +227,7 @@ export default function Home() {
                   setIsFormOpen(false)
                   setName("")
                   setLocation("")
+                  setVisitedAt("")
                 }}
                 className="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg text-sm"
               >
@@ -263,6 +276,13 @@ export default function Home() {
                     <option value="カフェ">☕️ カフェ</option>
                     <option value="その他">📍 その他</option>
                   </select>
+                  <input
+                    type="date"
+                    value={visitedAt}
+                    onChange={(e) => setVisitedAt(e.target.value)}
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2 text-gray-900"
+                  />
+
                   <div className="flex gap-2 mt-3">
                     <button
                       onClick={handleUpdateSpot}
@@ -275,6 +295,7 @@ export default function Home() {
                         setEditingId(null)
                         setName("")
                         setLocation("")
+                        setVisitedAt("")
                       }}
                       className="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg text-sm"
                     >
@@ -323,7 +344,9 @@ export default function Home() {
                     {spot.memo}
                   </p>
                   <p className="text-xs text-gray-400 mt-2">
-                    {new Date(spot.created_at).toLocaleDateString("ja-JP")}
+                    {spot.visited_at
+                      ? `訪問日: ${new Date(spot.visited_at).toLocaleDateString("ja-JP")}`
+                      : `登録日: ${new Date(spot.created_at).toLocaleDateString("ja-JP")}`}
                   </p>
                   <div className="flex gap-1 mt-2">
                     {[1, 2, 3, 4, 5].map((star) => (
