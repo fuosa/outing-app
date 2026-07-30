@@ -260,6 +260,9 @@ export default function Home() {
                     <option value="BBQ">🔥 BBQ</option>
                     <option value="グルメ">🍽️ グルメ</option>
                     <option value="離島">🏝️ 離島</option>
+                    <option value="宿・ホテル">🏨 宿・ホテル</option>
+                    <option value="海・ビーチ">🏖️ 海・ビーチ</option>
+                    <option value="カフェ">☕️ カフェ</option>
                     <option value="その他">📍 その他</option>
                   </select>
                   <div className="flex gap-2 mt-3">
