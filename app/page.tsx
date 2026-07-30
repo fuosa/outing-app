@@ -180,19 +180,18 @@ export default function Home() {
               placeholder="スポット名"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2"
-            />
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2 text-gray-900"            />
             <input
               type="text"
               placeholder="場所"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2"
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2  text-gray-900"
             />
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2"
+              className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2  text-gray-900"
             >
               <option value="パン屋">🍞 パン屋</option>
               <option value="温泉">♨️ 温泉</option>
@@ -241,19 +240,18 @@ export default function Home() {
                     placeholder="スポット名"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2"
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2 text-gray-900"
                   />
                   <input
                     type="text"
                     placeholder="場所"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2"
-                  />
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2 text-gray-900"                  />
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2"
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm mb-2  text-gray-900"
                   >
                     <option value="パン屋">🍞 パン屋</option>
                     <option value="温泉">♨️ 温泉</option>
